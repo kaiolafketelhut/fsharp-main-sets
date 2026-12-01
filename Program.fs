@@ -1,30 +1,24 @@
-// F# Main Sets Demonstration
-module FSharpMainSets.Program
+module FSharpMainSets
+
+open System
+
+let unionSets (a: Set<'T>) (b: Set<'T>) : Set<'T> =
+    Set.union a b
+
+let intersectSets (a: Set<'T>) (b: Set<'T>) : Set<'T> =
+    Set.intersect a b
+
+let differenceSets (a: Set<'T>) (b: Set<'T>) : Set<'T> =
+    Set.difference a b
 
 [<EntryPoint>]
 let main argv =
-    printfn "=== F# Main Sets Demonstration ==="
+    let s1 = Set.ofList [ 1; 2; 3; 4 ]
+    let s2 = Set.ofList [ 3; 4; 5; 6 ]
 
-    // Define a main set and subsidiary sets
-    let mainSet = Set.ofList [1; 2; 3; 4; 5; 10; 20]
-    let subSet1 = Set.ofList [3; 4; 5]
-    let subSet2 = Set.ofList [20; 30; 40]
-
-    printfn "Main Set: %A" mainSet
-    printfn "Subset 1: %A" subSet1
-    printfn "Subset 2: %A" subSet2
-
-    // Set Operations
-    let unionResult = Set.union mainSet subSet2
-    let intersectResult = Set.intersect mainSet subSet1
-    let diffResult = Set.difference mainSet subSet1
-
-    printfn "Union (Main + Subset2): %A" unionResult
-    printfn "Intersection (Main & Subset1): %A" intersectResult
-    printfn "Difference (Main - Subset1): %A" diffResult
-
-    // Membership checks
-    printfn "Main set contains 10? %b" (Set.contains 10 mainSet)
-    printfn "Subset 1 is subset of Main set? %b" (Set.isSubset subSet1 mainSet)
-
+    printfn "Set A: %A" (Set.toList s1)
+    printfn "Set B: %A" (Set.toList s2)
+    printfn "Union: %A" (Set.toList (unionSets s1 s2))
+    printfn "Intersection: %A" (Set.toList (intersectSets s1 s2))
+    printfn "Difference (A - B): %A" (Set.toList (differenceSets s1 s2))
     0
